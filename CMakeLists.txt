@@ -1,25 +1,25 @@
-# test-adb-explorer: checks of the adbnav script (python/curses, needs a real phone for real use).
-# The program lives in a SIBLING repository (src-adb-explorer); the documentation in doc-adb-explorer.
+# test_AdbExplorer: checks of the adbnav script (python/curses, needs a real phone for real use).
+# The program lives in a SIBLING repository (src_AdbExplorer); the documentation in doc_AdbExplorer.
 # The original repository had NO tests ("check syntax with python -m py_compile adbnav"); the tests here are
 # that syntax check plus unit/smoke tests that use a FAKE `adb` (no phone needed).
 #
-#   cmake -S test-adb-explorer -B build && ctest --test-dir build --output-on-failure
+#   cmake -S test_AdbExplorer -B build && ctest --test-dir build --output-on-failure
 cmake_minimum_required(VERSION 3.22)
 project(adbexplorer_tests VERSION 1.0.0 LANGUAGES NONE)
 
-set(AE2_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src-adb-explorer" CACHE PATH
-    "Path of the AdbExplorer program repository (src-adb-explorer)")
-set(AE2_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc-adb-explorer" CACHE PATH
-    "Path of the AdbExplorer documentation repository (doc-adb-explorer)")
+set(AE2_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../src_AdbExplorer" CACHE PATH
+    "Path of the AdbExplorer program repository (src_AdbExplorer)")
+set(AE2_DOC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../doc_AdbExplorer" CACHE PATH
+    "Path of the AdbExplorer documentation repository (doc_AdbExplorer)")
 get_filename_component(AE2_SRC_DIR "${AE2_SRC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 get_filename_component(AE2_DOC_DIR "${AE2_DOC_DIR}" ABSOLUTE BASE_DIR "${CMAKE_BINARY_DIR}")
 if(NOT EXISTS "${AE2_SRC_DIR}/adbnav")
   message(FATAL_ERROR
-    "test-adb-explorer: the program (src-adb-explorer) was not found at '${AE2_SRC_DIR}'.\n"
-    "Clone/place src-adb-explorer next to test-adb-explorer, or pass -DAE2_SRC_DIR=/path/to/src-adb-explorer.")
+    "test_AdbExplorer: the program (src_AdbExplorer) was not found at '${AE2_SRC_DIR}'.\n"
+    "Clone/place src_AdbExplorer next to test_AdbExplorer, or pass -DAE2_SRC_DIR=/path/to/src_AdbExplorer.")
 endif()
 if(NOT EXISTS "${AE2_DOC_DIR}/docs/manual")
-  message(STATUS "test-adb-explorer: doc-adb-explorer not found at '${AE2_DOC_DIR}' (no test needs it).")
+  message(STATUS "test_AdbExplorer: doc_AdbExplorer not found at '${AE2_DOC_DIR}' (no test needs it).")
 endif()
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)

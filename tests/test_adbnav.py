@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-SRC = os.environ.get("AE2_SRC_DIR") or os.path.join(os.path.dirname(__file__), "..", "..", "src-adb-explorer")
+SRC = os.environ.get("AE2_SRC_DIR") or os.path.join(os.path.dirname(__file__), "..", "..", "src_AdbExplorer")
 ADBNAV = os.path.abspath(os.path.join(SRC, "adbnav"))
 
 LS_OUTPUT = """total 12
