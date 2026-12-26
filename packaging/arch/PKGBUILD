@@ -1,0 +1,14 @@
+# Maintainer: minervarr
+# Builds from the local source tree (two folders above this file).
+pkgname=adbnav
+pkgver=1.0
+pkgrel=1
+pkgdesc='Terminal file browser for an Android phone over adb, with one-key copy to the computer'
+arch=('any')
+license=('AGPL3')
+depends=('python' 'android-tools')
+
+package() {
+  local root="$startdir/../.."
+  install -Dm755 "$root/adbnav" "$pkgdir/usr/bin/adbnav"
+}
